@@ -10,14 +10,14 @@
 	}
 	add_filter('the_content', 'single_video_content', 5);
 
-	function get_video_array($post_id, $judge_id = false) {
+	function get_video_array($post_id, $playlist_id, $judge_id = false) {
 		$videos_obj = new SquareCoda\Theme\Videos(false);
 
 		$post_id = $videos_obj->get_int_from_typeahead_field($post_id);
 		$array = $videos_obj->get_post_array($post_id);
 
 		if(!empty($judge_id)) {
-			$array['score'] = get_my_score($post_id, $judge_id);
+			$array['score'] = get_my_score($post_id, $playlist_id, $judge_id);
 		}
 
 		return $array;
@@ -28,7 +28,7 @@
 		return $videos_obj->get_search_results();
 	}
 
-	function get_my_score($video_id, $judge_id) {
+	function get_my_score($video_id, $playlist_id, $judge_id) {
 		$results = get_posts([
 			'post_type' => 'bbs-score',
 			'posts_per_page' => -1,
@@ -36,6 +36,10 @@
 				[
 					'key' => 'judge',
 					'value' => $judge_id,
+				],
+				[
+					'key' => 'playlist',
+					'value' => $playlist_id,
 				],
 				[
 					'key' => 'video',

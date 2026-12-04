@@ -71,7 +71,7 @@
 		$score_number = 0;
 		if(!empty($videos)) {
 			foreach($videos as $video) {
-				$video_array = get_video_array($videos_obj->get_int_from_typeahead_field($video['video']), $judge_id);
+				$video_array = get_video_array($videos_obj->get_int_from_typeahead_field($video['video']), $playlist_id, $judge_id);
 				if(!empty($video_array['score'])) $score_number++;
 			}
 		}
@@ -312,3 +312,82 @@
 	}
 	$ajax_action = 'bbs_update_playlist_privacy';
 	add_action(sprintf('wp_ajax_%s', $ajax_action), $ajax_action);
+
+	function bbs_download_playlist_scores() {
+		$scores = get_all_playlist_score_arrays($_REQUEST['playlist_id']);
+
+		if(empty($scores)) exit;
+		if(empty(current($scores))) exit;
+		$header_row = [];
+		foreach(current($scores) as $header => $value) {
+			$header_row[] = $header;
+		}
+		$csv_data = playlist_build_csv($header_row, $scores);
+
+		header("Content-type: text/csv");
+		header("Content-Disposition: attachment; filename=Playlist_Scores_for_" . sanitize_title(get_the_title($_REQUEST['playlist_id'])) . "_" . wp_date('Y-m-d-H-i-s') . ".csv");
+		header("Pragma: no-cache");
+		header("Expires: 0");
+
+	    echo trim(mb_convert_encoding(trim($csv_data), 'UTF-16LE', 'UTF-8'));
+
+		exit;
+	}
+	$post_action = 'bbs_download_playlist_scores';
+	add_action(sprintf('admin_post_%s', $post_action), $post_action);
+
+	function get_all_playlist_score_arrays($playlist_id) {
+		$results = get_posts([
+			'post_type' => 'bbs-score',
+			'posts_per_page' => -1,
+			'meta_query' => [
+				[
+					'key' => 'playlist',
+					'value' => $playlist_id,
+				],
+			],
+			'fields' => 'ids',
+		]);
+
+		$videos_obj = new SquareCoda\Theme\Videos(false);
+
+		$scores = [];
+		foreach($results as $result_id) {
+			$judge_id = $videos_obj->get_int_from_typeahead_field($videos_obj->get_field('judge', $result_id));
+
+			$video_id = $videos_obj->get_int_from_typeahead_field($videos_obj->get_field('video', $result_id));
+			$score_array_key = sprintf('%s__%s__%s', $playlist_id, $video_id, $judge_id);
+
+			if(!array_key_exists($score_array_key, $scores)) {
+				$video_array = $videos_obj->get_post_array($video_id);
+
+				$scores[$score_array_key] = [
+					'score_id' => $result_id,
+					'video_id' => $video_id,
+					'playlist_id' => $playlist_id,
+					'judge_id' => $judge_id,
+					'playlist_name' => get_the_title($playlist_id),
+					'contestant_name' => $video_array['contestant']['title'],
+					'performance_song_title' => $video_array['song_title'],
+					'judge_category' => $videos_obj->get_field('judge_category', $result_id),
+					'judge_name' => get_the_title($judge_id),
+					'score' => $videos_obj->get_field('score', $result_id),
+					'comments' => $videos_obj->get_field('comments', $result_id),
+					'penalty' => $videos_obj->get_field('penalty', $result_id),
+				];
+			}
+		}
+
+		return array_values($scores);
+	}
+
+	function playlist_build_csv($header_row, $scores) {
+		$csv_data = '';
+		$csv_data .= sprintf('"%s"', implode('","', $header_row)) . "\n";
+
+		foreach($scores as $score_array) {
+			$csv_data .= sprintf('"%s"', implode('","', $score_array)) . "\n";
+		}
+
+		return $csv_data;
+	}

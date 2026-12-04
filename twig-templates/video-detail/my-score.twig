@@ -5,7 +5,7 @@
 
 	{% set category = fn('get_judge_category', current_judge_id) %}
 
-	{% set score = fn('get_my_score', id, current_judge_id) %}
+	{% set score = fn('get_my_score', id, playlist_id, current_judge_id) %}
 
 	<div class="score-display {{ category }} {{ score ?: 'editing' }}" score="{{ score }}">
 		<div class="score-display-heading">
