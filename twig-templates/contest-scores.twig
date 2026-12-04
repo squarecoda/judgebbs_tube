@@ -11,19 +11,28 @@
 
 	<div class="reference-score-display-wrapper">
 
-		{# Overall Score #}
-		<div class="score-display overall" title="Automatically calculated">
-			<div class="score-display-heading">Overall</div>
-			<div class="score-display-body">
-				<div class="score-view">
-					<span class="fas fa-cog fa-spin"></span>
+		<div class="reference-score-inner-wrapper">
+
+			{# Overall Score #}
+			<div class="score-display overall" title="Automatically calculated">
+				<div class="score-display-heading">Overall</div>
+				<div class="score-display-body">
+					<div class="score-view">
+						<span class="fas fa-cog fa-spin"></span>
+					</div>
 				</div>
 			</div>
+
+			{% for category, score in contest_scores %}
+				{% if category == 'per' %}
+				</div>
+				<div class="reference-score-inner-wrapper">
+				{% endif %}
+				{% include 'contest-score.twig' %}
+			{% endfor %}
+
 		</div>
 
-	{% for category, score in contest_scores %}
-		{% include 'contest-score.twig' %}
-	{% endfor %}
 	</div>
 
 </div>

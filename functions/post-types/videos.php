@@ -138,6 +138,7 @@ class Videos extends Child_Theme {
 					'key' => sprintf('hidden__ref_score__%s', $category),
 					'value' => $_GET['scoring_level_min'],
 					'compare' => '>=',
+					'type' => 'NUMERIC',
 				];
 			}
 
@@ -146,6 +147,7 @@ class Videos extends Child_Theme {
 					'key' => sprintf('hidden__ref_score__%s', $category),
 					'value' => $_GET['scoring_level_max'],
 					'compare' => '<=',
+					'type' => 'NUMERIC',
 				];
 			}
 

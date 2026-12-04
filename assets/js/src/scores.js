@@ -35,11 +35,13 @@ jQuery(document).ready(function($){
 			const comments = parentDiv.find('textarea.score-comments').val();
 			const penalty = parentDiv.hasClass('showing-penalty') ? parentDiv.find('textarea.score-penalty').val() : '';
 
-			if(!score || score < 0 || score > 100) {
+			if(!score || score < 0 || score > 100 || score.toString().includes('.')) {
 				if(!score) {
 					window.alert('Score is required to submit');
-				} else if(!score || score < 0 || score > 100) {
+				} else if(score < 0 || score > 100) {
 					window.alert('Score must be between 0 and 100');
+				} else if(score.toString().includes('.')) {
+					window.alert('Score must not be a decimal');
 				}
 				return;
 			}
