@@ -243,18 +243,26 @@
 		$postfields = $_POST;
 
 		if(!empty($_POST['judge_id']) && !empty($_POST['title'])) {
+			$meta_input = [
+				'judge' => $_POST['judge_id'],
+				'public' => $_POST['public'],
+			];
+
+			if(!empty($_POST['playlist_to_copy'])) {
+				$meta_input['videos'] = get_post_meta($_POST['playlist_to_copy'], 'videos', true);
+			}
+
 			$playlist_id = wp_insert_post([
 				'post_type' => 'bbs-playlist',
 				'post_title' => $_POST['title'],
 				'post_status' => 'publish',
-				'meta_input' => [
-					'judge' => $_POST['judge_id'],
-					'public' => $_POST['public'],
-				],
+				'meta_input' => $meta_input,
 			]);
 
+			$playlist_permalink = get_the_permalink($playlist_id);
+
 			update_post_meta($playlist_id, 'playlist_sort_order', get_post_time('U', true, $playlist_id));
-			echo json_encode(compact('playlist_id', 'postfields'));
+			echo json_encode(compact('playlist_id', 'playlist_permalink', 'postfields'));
 			exit;
 		}
 

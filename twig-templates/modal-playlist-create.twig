@@ -1,0 +1,14 @@
+<div class="playlist-create">
+	<div class="input-wrapper">
+		<input type="text" name="post_title" placeholder="Playlist Title" {% if title_value %}value="{{ title_value }}"{% endif %}>
+	</div>
+	<div class="input-wrapper">
+		<input type="checkbox" name="public" id="playlist-create--public-playlist"><label for="playlist-create--public-playlist">Public Playlist?</label>
+	</div>
+	<div class="input-wrapper">
+		<button class="create-new-playlist-submit" judge_id="{{ judge_id }}" {% if playlist_to_copy %}playlist_to_copy="{{ playlist_to_copy }}"{% endif %}>Create New Playlist</button>
+		{% if not hide_cancel %}
+		<button class="create-new-playlist-cancel">Cancel</button>
+		{% endif %}
+	</div>
+</div>

@@ -6,6 +6,8 @@
 {% set creator = fn('get_post_meta', post_id, 'judge', true) %}
 {% set public = fn('get_post_meta', post_id, 'public', true) %}
 
+{% set modal_id = 'copy-playlist-modal' %}
+
 <div class="playlist-display">
 
 	{% if creator == current_judge_id %}
@@ -71,9 +73,21 @@
 		{% endfor %}
 	</div>
 
+	<div class="copy-playlist scfe-modal-trigger" target="#{{ modal_id }}"><span class="fas fa-copy"></span> Copy Playlist</div>
+
 	{% if scoring %}
 	<div class="sticky-footer">
 		{{ include('playlist-percentage.twig') }}
 	</div>
 	{% endif %}
 </div>
+
+{{ include('scfe-modal.twig', {
+	modal_header: '<h4>Duplicate playlist</h4>',
+	modal_body: include('modal-playlist-create.twig', {
+		hide_cancel: true,
+		judge_id: current_judge_id,
+		title_value: fn('get_the_title', playlist_details.id) ~ ' (copy)',
+		playlist_to_copy: playlist_details.id
+	}),
+}) }}
