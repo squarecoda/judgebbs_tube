@@ -75,7 +75,7 @@
 
 	<div class="playlist-actions">
 		<div class="copy-playlist scfe-modal-trigger" target="#{{ modal_id }}"><span class="fas fa-copy"></span> Copy Playlist</div>
-		{% if fn('current_user_can', 'administrator') %}
+		{% if scoring and fn('current_user_can', 'administrator') %}
 		<a class="download-playlist-csv" href="/wp-admin/admin-post.php?action=bbs_download_playlist_scores&playlist_id={{ playlist_details.id }}"><span class="fas fa-download"></span> Download Scores (CSV)</a>
 		{% endif %}
 	</div>

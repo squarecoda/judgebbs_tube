@@ -18,7 +18,7 @@
 	{% endif %}
 	<div class="score-text">
 		{% if show_title %}
-		<a class="playlist-title" href="{{ fn('get_the_permalink', playlist.id) }}{{ current_judge_id ? '?judge_id=' ~ current_judge_id }}">
+		<a class="playlist-title" href="{{ fn('get_the_permalink', playlist.id) }}">
 			{{ fn('get_the_title', playlist_details.id) }} 
 		</a>
 		{% endif %}
