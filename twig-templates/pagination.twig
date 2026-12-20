@@ -3,7 +3,7 @@
 
 	<div class="pagination-buttons">
 		{% if pagination.prev_page %}
-		<a class="pagination-button prev" href="{{ permalink ?: fn('get_the_permalink') }}{{ pagination.prev_page > 1 ? 'page/' ~ pagination.prev_page ~  '/' }}">
+		<a class="pagination-button prev" href="{{ permalink ?: fn('get_the_permalink') }}{{ pagination.prev_page > 1 ? 'page/' ~ pagination.prev_page ~  '/' }}{{ get|length ? '?' ~ get|url_encode }}">
 			<span class="fas fa-chevron-left"></span>
 		</a>
 		{% else %}
@@ -17,11 +17,11 @@
 		{% endif %}
 
 		{% if pagination.next_page %}
-		<a class="pagination-button prev" href="{{ permalink ?: fn('get_the_permalink') }}page/{{ pagination.next_page }}/">
+		<a class="pagination-button next" href="{{ permalink ?: fn('get_the_permalink') }}page/{{ pagination.next_page }}/{{ get|length ? '?' ~ get|url_encode }}">
 			<span class="fas fa-chevron-right"></span>
 		</a>
 		{% else %}
-		<a class="pagination-button prev disabled">
+		<a class="pagination-button next disabled">
 			<span class="fas fa-chevron-right"></span>
 		</a>
 		{% endif %}

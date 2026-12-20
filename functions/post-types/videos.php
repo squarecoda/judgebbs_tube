@@ -116,16 +116,53 @@ class Videos extends Child_Theme {
 		return compact('results', 'pagination');		
 	}
 
+	function text_search_alternate_terms($search_text) {
+		$synonyms = [
+		    '&' => ['and'],
+		    '+' => ['and'],
+		    'and' => ['&', '+'],
+		];
+
+		$search_synonyms = [];
+		foreach($synonyms as $key => $values) {
+			if(strpos($search_text, $key) !== false) {
+				foreach($values as $value) {
+					$search_synonyms[] = str_replace($key, $value, $search_text);
+				}
+			}
+		}
+
+		return $search_synonyms;
+	}
+
 	function search_args($args) {
 		if(empty($args['meta_query'])) $args['meta_query'] = [];
 
 		//Song Title
 		if(!empty($_GET['song_title'])) {
-			$args['meta_query'][] = [
-				'key' => 'song_title',
-				'value' => $_GET['song_title'],
-				'compare' => 'LIKE',
+			$search_text = stripslashes(stripslashes($_GET['song_title']));
+
+			$song_title_query = [
+				[
+					'key' => 'song_title',
+					'value' => $search_text,
+					'compare' => 'LIKE',
+				],
 			];
+
+			$search_synonyms = $this->text_search_alternate_terms($search_text);
+			if(!empty($search_synonyms)) {
+				$song_title_query['relation'] = 'OR';
+				foreach($search_synonyms as $synonym) {
+					$song_title_query[] = [
+						'key' => 'song_title',
+						'value' => $synonym,
+						'compare' => 'LIKE',
+					];
+				}
+			}
+
+			$args['meta_query'][] = $song_title_query;
 		}
 
 		//----- Scores -----

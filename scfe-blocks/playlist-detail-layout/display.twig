@@ -48,18 +48,36 @@
 	</div>
 	{% endif %}
 
-	<div class="playlist-videos">
+	<div class="playlist-videos {{ creator == current_judge_id ? 'can-sort' }}" id="playlist--{{ playlist_details.id }}" playlist_id="{{ playlist_details.id }}">
+
+		{% if creator == current_judge_id %}
+		<div class="sorting-div">
+			<div class="enable-sorting">
+				<span class="sort-videos fas fa-arrows-up-down-left-right"></span>
+				<span class="sort-videos">Sort Videos</span>
+				<span class="stop-sorting fas fa-close"></span>
+				<span class="stop-sorting">Stop Sorting</span>
+			</div>
+			<div class="sorting-update"></div>
+		</div>
+		{% endif %}
+
 		{% for video in videos %}
-			{% set video = fn('get_video_array', video.video, playlist_dteails.id, current_judge_id) %}
+			{% set video = fn('get_video_array', video.video, playlist_details.id, current_judge_id) %}
 
 			<div class="video-post">
+
+				{% if creator == current_judge_id %}
+					<div class="fas fa-bars"></div>
+				{% endif %}
+
 				{% if scoring %}
 					{% include 'playlist-video-score.twig' %}
 				{% else %}
 					<div class="fas fa-video"></div>
 				{% endif %}
-				<div class="video-link">
-					<a class="song-title" href="{{ video.url }}?playlist={{ post_slug }}&order={{ loop.index }}">#{{ loop.index }} {{ video.song_title }}</a>
+				<div class="video-link" video_id="{{ video.id }}">
+					<a class="song-title" href="{{ video.url }}?playlist={{ post_slug }}&order={{ loop.index }}">#<span class="video-index">{{ loop.index }}</span> {{ video.song_title }}</a>
 					<div class="subtitle">
 						<div class="contestant">{{ video.contestant.title }}</div>
 						<div class="video-date">{{ video.date }}</div>

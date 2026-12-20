@@ -1,2 +1,2 @@
 <label for="{{ var }}">{{ label ?: var|replace({'_': ' '})|title }}</label>
-<input type="text" name="{{ var }}" value="{{ get[var] }}">
+<input type="text" name="{{ var }}" value="{{ get[var] ? fn('stripslashes', fn('stripslashes', get[var])) : '' }}">

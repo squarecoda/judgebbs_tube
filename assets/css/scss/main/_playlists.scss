@@ -105,6 +105,64 @@
 				--size: 42px;
 				font-size: 20px;
 				align-self: center;
+				&.fa-bars {
+					background: transparent;
+					color: #445;
+					cursor: all-scroll;
+					display: none;
+				}
+			}
+		}
+		.sorting-div {
+			--gap: 15px;
+			@include flex_row_centered(var(--gap));			
+			.enable-sorting {
+				border: 2px solid #445;
+				@include flex_row_centered(6px);
+				line-height: 1;
+				padding: 8px 14px;
+				border-radius: 40px;
+				cursor: pointer;
+				align-self: flex-start;
+				width: 145px;
+				justify-content: center;
+				.stop-sorting {
+					display: none;
+				}
+			}
+			.sorting-update {
+				&.updated {
+					color: #3FC15C;
+					&.dismissed {
+						transition: .5s;
+						opacity: 0;
+					}
+				}
+			}
+		}
+		&.can-sort {
+			&.is-sorting {
+				--gap: 10px;
+				.stop-sorting {
+					display: inline;
+				}
+				.sort-videos {
+					display: none;
+				}
+				.video-post {
+					.playlist-video-score,
+					.fas.fa-video,
+					.fas.fa-minus {
+						display: none;
+					}
+					.fas.fa-bars {
+						display: flex;
+					}
+					& + .video-post {
+						border-top: 1px dashed #445;
+						padding-top: 10px;
+					}
+				}
 			}
 		}
 	}

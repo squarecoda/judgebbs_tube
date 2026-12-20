@@ -239,6 +239,20 @@
 	$ajax_action = 'bbs_update_playlist_videos';
 	add_action(sprintf('wp_ajax_%s', $ajax_action), $ajax_action);
 
+	function bbs_update_playlist_video_order() {
+		$playlists_obj = new SquareCoda\Theme\Playlists(false);
+
+		$postfields = $_POST;
+		if(!empty($_POST['playlist_id']) && !empty($_POST['video_ids'])) {
+			update_post_meta($_POST['playlist_id'], 'videos', $playlists_obj->encode_json($_POST['video_ids']));
+		}
+
+		echo json_encode(compact('postfields'));
+		exit;
+	}
+	$ajax_action = 'bbs_update_playlist_video_order';
+	add_action(sprintf('wp_ajax_%s', $ajax_action), $ajax_action);
+
 	function bbs_create_playlist() {
 		$postfields = $_POST;
 
