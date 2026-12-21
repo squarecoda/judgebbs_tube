@@ -142,7 +142,7 @@
 		return $permalink;
 	}
 
-	function get_video_display_fields($post_id) {
+	function get_video_display_fields($post_id, $detail_page) {
 		$videos_obj = new SquareCoda\Theme\Videos(false);
-		return $videos_obj->get_post_display_fields($post_id);
+		return $videos_obj->get_post_display_fields($post_id, $detail_page);
 	}

@@ -1,8 +1,9 @@
 <div class="video-data">
 
 {% for field, field_info in display_fields %}
+	
 	{% if field_info.value %}
-	<div class="data-field {{ field }}">
+	<div class="data-field {{ field }} {{ field_info.admin_only ? 'admin-only' }}">
 		<div class="data-field-label">{{ field_info.label ?: field|replace({'_': ' '})|title }}</div>
 		<div class="data-field-value">{{ field_info.value }}</div>
 	</div>

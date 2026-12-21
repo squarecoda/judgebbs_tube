@@ -238,4 +238,16 @@ jQuery(document).ready(function($){
 		if(!wasOpen) parentDiv.addClass('meta-expanded');
 	});
 
+	$('#show-reference-scores').on('change', function(){
+		const checked = $(this).prop('checked');
+		const wrapperDiv = $('#video-search-wrapper');
+
+		if(checked) {
+			wrapperDiv.addClass('showing-scores');
+		} else {
+			wrapperDiv.removeClass('showing-scores');
+		}
+		console.log('checked', checked);
+	});
+
 });

@@ -1,14 +1,14 @@
 {% set open_by_default = open_by_default ?: false %}
 {% set show_hide_button = not open_by_default %}
 
-{% set id = fn('get_the_id') %}
+{% set id = id ?: fn('get_the_id') %}
 
 {% set is_admin = false %}
 {% set is_admin = fn('current_user_can', 'administrator') %}
 
 {% set reference_scores = fn('get_reference_scores', id) %}
 
-<div class="reference-score-wrapper {{ show_hide_button ? 'scores-hidden' }}">
+<div class="reference-score-wrapper {{ show_hide_button ? 'scores-hidden' }} {{ minimal ? 'minimal' }}">
 
 	<div class="reference-score-wrapper-heading">
 		<div class="reference-score-heading-title">Reference Scores</div>

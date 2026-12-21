@@ -17,11 +17,14 @@
 			<div class="video-date"><span class="fas fa-calendar-alt"></span> {{ video.date }}</div>
 		</div>
 	</div>
+	<div class="reference-scores">
+		{{ include('reference-scores.twig', { id: video.id, minimal: true, open_by_default: true }) }}
+	</div>
 	<div class="expand-button">
 		<span class="fas fa-chevron-down"></span>
 	</div>
 
 	<div class="meta-values">
-		{{ include('video-detail/data.twig', { display_fields: fn('get_video_display_fields', video.id) }) }}
+		{{ include('video-detail/data.twig', { display_fields: fn('get_video_display_fields', video.id, false) }) }}
 	</div>
 </div>

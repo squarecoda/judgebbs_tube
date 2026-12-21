@@ -249,7 +249,57 @@ body.wp-admin .reference-score-wrapper {
 			}
 		}
 		.reference-score-display-wrapper {
+			padding: 0;
+			// display: none;
+			.score-display {
+				max-height: 0;
+				max-width: 0;
+				border: none;
+				.score-display-heading,
+				.score-display-body,
+				.score-display-footer {
+					display: none;
+				} 
+			}
+		}
+	}
+	&.minimal {
+		padding: 0px;
+		box-shadow: none;
+		--padding: 10px;
+		.reference-score-wrapper-heading {
 			display: none;
+		}
+		.reference-score-display-wrapper {
+			padding: 0;
+		}
+		.score-display {
+			--border-width: 2px;
+			width: 60px;
+			min-width: initial;
+			.score-display-heading {
+				font-size: 12px;
+				font-weight: 500;
+				padding: 0px 0px var(--border-width);
+				border-radius: 10px 10px 0 0;
+				margin-top: -1px;
+				padding-bottom: 1px;
+				.history {
+					// display: none;
+				}
+			}
+			.score-display-body {
+				height: 20px;
+				padding: 0;
+				font-size: 16px;
+				@include flex_center;
+				.score-view {
+					height: initial;
+				}
+			}
+			.score-display-footer {
+				display: none;
+			}
 		}
 	}
 }

@@ -15,6 +15,33 @@ body:has(.scfe-block-wrapper.video-detail-layout) {
 .video-search-wrapper {
 	--gap: 50px;
 	@include flex_single_column(var(--gap));
+	.sticky-footer {
+		.show-reference-scores-checkbox {
+			margin-left: auto;
+			--gap: 10px;
+			@include flex_row_centered(var(--gap));
+		}
+	}
+	&.showing-scores {
+		.video-post {
+			.reference-scores {
+				max-width: initial;
+				max-height: initial;
+			}
+			.score-display {
+				visibility: visible;
+				.score-display-heading {
+					display: block;
+				}
+				.score-display-body {
+					display: flex;
+				}
+			}
+			.expand-button {
+				margin-left: 0;
+			}
+		}
+	}
 }
 
 .video-search-filters {
@@ -157,6 +184,14 @@ body:has(.scfe-block-wrapper.video-detail-layout) {
 			}
 		}
 	}
+	.reference-scores {
+		margin-left: auto;
+		max-width: 0px;
+		max-height: 0px;
+		.score-display {
+			visibility: hidden;
+		}
+	}
 	.expand-button {
 		--size: 40px;
 		font-size: 20px;
@@ -203,6 +238,9 @@ body:has(.scfe-block-wrapper.video-detail-layout) {
 	}
 
 	&.meta-expanded {
+		.expand-button > .fas {
+			transform: scaleY(-1);
+		}
 		.meta-values {
 			display: flex;
 			margin-bottom: -10px;
@@ -237,23 +275,60 @@ body:has(.scfe-block-wrapper.video-detail-layout) {
 		.video-data {
 			--gap: 20px;
 			@include flex_single_column(var(--gap));
-			.data-field {
-				--data-gap: 5px;
-				@include flex_single_column(var(--data-gap));
-				.data-field-label {
-					font-size: 14px;
-				}
-				.data-field-value {
-					font-size: 18px;
-					font-weight: 600;
-				}
-			}
 		}
 		@media (max-width: 800px) {
 			@include flex_columns(2, 30px);
 		}
 		@media (max-width: 500px) {
 			@include flex_columns(1, 30px);
+		}
+	}
+}
+
+.data-field {
+	--data-gap: 5px;
+	@include flex_single_column(var(--data-gap));
+	.data-field-label {
+		font-size: 14px;
+	}
+	.data-field-value {
+		font-size: 18px;
+		font-weight: 600;
+	}
+	&.admin-only {
+		--x-padding: 6px;
+		--y-padding: 6px;
+		--border-width: 2px;
+		--data-gap: 0;
+		border: 2px solid;
+		.data-field-label {
+			padding: calc(var(--y-padding) - var(--border-width)) var(--x-padding) var(--y-padding);
+			background: #445;
+			color: white;
+			&:after {
+				content: ' (Admins Only)';
+			}
+		}
+		.data-field-value {
+			&:has(.score-history-update) {
+				width: fit-content;
+			}
+			padding: var(--y-padding) var(--x-padding);
+			.score-history-update {
+				width: 100%;
+				@include flex_row_centered(15px);
+				@include category_colors;
+				.score-history-category-name {
+					color: var(--color);
+					display: inline-block;
+					min-width: 35px;
+					margin-right: auto;
+				}
+				.history {
+					margin-left: auto;
+					color: var(--color);
+				}
+			}
 		}
 	}
 }

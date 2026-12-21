@@ -2,13 +2,13 @@
 
 {% set modal_id = 'add-video-to-playlist-modal' %}
 
-<div class="video-search-wrapper">
+<div id="video-search-wrapper" class="video-search-wrapper">
 	
 	{% include 'search-filters.twig' %}
 
 	<div class="video-list">
 
-		<h3 style="margin: 0;">{{ videos.pagination.found_posts }} {{ videos.pagination.found_posts == 1 ? 'video' : 'videos'}} found</h3>
+		<h3 style="margin: 0; margin-bottom: 20px">{{ videos.pagination.found_posts }} {{ videos.pagination.found_posts == 1 ? 'video' : 'videos'}} found</h3>
 
 		{% for video in videos.results %}
 			{{ include('video-search-result.twig') }}
@@ -16,7 +16,11 @@
 	</div>
 
 	<div class="sticky-footer">
-	{% include 'pagination.twig' with { pagination: videos.pagination } %}
+		{{ include('pagination.twig', { pagination: videos.pagination }) }}
+		<div class="show-reference-scores-checkbox">
+			<input type="checkbox" id="show-reference-scores">
+			<label for="show-reference-scores">Show Reference Scores</label>
+		</div>
 	</div>
 
 </div>

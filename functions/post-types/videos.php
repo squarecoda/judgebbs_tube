@@ -285,7 +285,7 @@ class Videos extends Child_Theme {
 		$contestant_obj = new Contestants(false);
 		$contestant_id = $this->get_field('contestant', $post_id);
 
-		return [
+		$array = [
 			'id' => $post_id,
 			'title' => get_the_title($post_id),
 			'url' => get_the_permalink($post_id),
@@ -293,9 +293,11 @@ class Videos extends Child_Theme {
 			'date' => self::static_get_video_date_display($post_id),
 			'song_title' => $this->get_field('song_title', $post_id),
 		];
+
+		return $array;
 	}
 
-	public function get_post_display_fields($post_id) {
+	public function get_post_display_fields($post_id, $detail_page) {
 		$contestant_obj = new Contestants(false);
 		$contestant_id = $this->get_field('contestant', $post_id);
 		$contestant_array = $contestant_obj->get_post_array($contestant_id);
@@ -305,7 +307,7 @@ class Videos extends Child_Theme {
 		$song_style = $this->get_field('song_style', $post_id);
 		$style_display = !empty($song_style) && !empty($style_options[$song_style]) ? $style_options[$song_style] : $song_style;
 
-		return [
+		$fields = [
 			'song_title' => [
 				'value' => $this->get_field('song_title', $post_id),
 			],
@@ -329,6 +331,56 @@ class Videos extends Child_Theme {
 				'value' => self::static_get_contest_display($post_id),
 			],
 		];
+
+		//Score History
+		$can_see_score_history = current_user_can('administrator');
+		if($detail_page) {
+			if(!empty($_GET['playlist'])) {
+				$playlist_id = get_playlist_from_slug($_GET['playlist']);
+
+				$hide_scores = $this->get_field('hide_scores', $playlist_id);
+				$scoring = $this->get_field('scoring', $playlist_id);
+
+				if(!empty($hide_scores) || !empty($scoring)) {
+					$can_see_score_history = false;
+				}
+			}
+		}
+
+		if($can_see_score_history) {
+			$score_history = [];
+			foreach($this->scoring_categories as $category) {
+				$score_history[$category] = readable_score_history(get_reference_score_history($post_id, $category), $post_id, $category);
+			}
+
+			$fields['score_history'] = [
+				'label' => 'Latest Score Updates',
+				'admin_only' => true,
+				'value' => $this->get_latest_score_update_field_value($score_history, $post_id),
+			];
+		}
+
+		return $fields;
+	}
+
+	private function get_latest_score_update_field_value($score_history, $post_id) {
+		ob_start();
+		foreach($score_history as $category => $scores) {
+			//Date
+			$date = '';
+			if(!empty(current($scores)['type']) && current($scores)['type'] == 'contest_score') {
+				$date = 'Contest Score';
+			} elseif(!empty(current($scores)['time'])) {
+				$date = wp_date('n/j/Y', intval(current($scores)['time']) / 1000);
+			}
+
+			//History Modal
+			$modal_id = sprintf('%s--%s', $category, $post_id);
+			$trigger = sprintf('<div class="history scfe-modal-trigger" category="%s" update_history="%s" class="" target="#%s"><span class="fas fa-clock-rotate-left"></span></div>', $category, $this->encode_json($scores), $modal_id);
+
+			echo sprintf('<div class="score-history-update %s"><span class="score-history-category-name">%s</span> %s %s</div>', $category, strtoupper($category), $date, $trigger);
+		}
+		return ob_get_clean();
 	}
 
 

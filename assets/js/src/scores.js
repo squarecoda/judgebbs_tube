@@ -140,7 +140,7 @@ jQuery(document).ready(function($){
 			}
 		}
 
-		$('.score-display .history.scfe-modal-trigger').on('click', function(){
+		$('.score-display .history.scfe-modal-trigger, .data-field.score_history.admin-only .history.scfe-modal-trigger').on('click', function(){
 			const target = $(this).attr('target');
 			const category = $(this).attr('category');
 

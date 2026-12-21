@@ -13,7 +13,7 @@
 	$all_fields = array_merge(
 		[
 			'get' => !empty($_GET) ? $_GET : [],
-			'display_fields' => get_video_display_fields($post->ID),
+			'display_fields' => get_video_display_fields($post->ID, true),
 		],
 		$field_values,
 	);
