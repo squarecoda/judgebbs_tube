@@ -102,7 +102,112 @@ body:has(.scfe-block-wrapper.video-detail-layout) {
 
 
 .video-list {
-	@include flex_single_column(20px)
+	@include flex_single_column(0px);
+}
+
+.video-post {
+	--gap: 10px;
+	--border-color: color-mix(in srgb, #445 15%, white);
+	@include flex_row_centered(var(--gap));
+	border-bottom: 1px solid;
+	border-color: var(--border-color);
+	padding: 10px 0;
+	flex-wrap: wrap;
+	.add-to-playlist {
+		--size: 36px;
+		width: var(--size);
+		height: var(--size);
+		@include flex_center;
+		background: #445;
+		color: white;
+		border-radius: 100%;
+		flex-shrink: 0;
+		cursor: pointer;
+		font-size: 18px;
+	}
+	.video-link {
+		--gap: 2px;
+		@include flex_single_column(var(--gap));
+		.title {
+			font-size: 14px;
+			display: flex;
+			gap: 10px;
+			.song-title {
+				font-size: 18px;
+				font-weight: 600;
+			}
+			.contestant {
+				font-weight: 600;
+				font-style: italic;
+				@include flex_row_centered(4px);
+			}
+		}
+		.subtitle {
+			font-size: 14px;
+			@include flex_row_centered(10px);
+			.type {
+				min-width: 80px;
+				@include flex_row_centered(4px);
+				img {
+					width: 24px;
+					height: 18px;
+					object-fit: cover;
+					transform: translateY(-1px);
+				}
+			}
+		}
+	}
+	.expand-button {
+		--size: 40px;
+		font-size: 20px;
+		margin-left: auto;
+		height: var(--size);
+		width: var(--size);
+		transform: translateX(25%);
+		text-align: center;
+		@include flex_center;
+		cursor: pointer;
+	}
+	.meta-values {
+		width: 100%;
+		background: var(--border-color);
+		display: none;
+		padding: 15px;
+		.video-data {
+			--gap: 15px;
+			--columns: 3;
+			width: 100%;
+			@include flex_columns(var(--columns), var(--gap));
+			.data-field {
+				@include flex_single_column(2px);
+				.data-field-label {
+					font-size: 13px;
+				}
+				.data-field-value {
+					font-size: 16px;
+					font-weight: 600;
+				}
+			}
+			@media (max-width: 800px) {
+				--columns: 2;
+			}
+			@media (max-width: 450px) {
+				--columns: 1;
+			}
+		}
+	}
+	.fas.fa-minus {
+		background: #D53838 !important;
+		cursor: pointer;
+		margin-left: auto;
+	}
+
+	&.meta-expanded {
+		.meta-values {
+			display: flex;
+			margin-bottom: -10px;
+		}
+	}
 }
 
 .video-playlist-link {

@@ -141,3 +141,8 @@
 		$permalink = get_the_permalink($video_id);
 		return $permalink;
 	}
+
+	function get_video_display_fields($post_id) {
+		$videos_obj = new SquareCoda\Theme\Videos(false);
+		return $videos_obj->get_post_display_fields($post_id);
+	}

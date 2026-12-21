@@ -229,4 +229,13 @@ jQuery(document).ready(function($){
 		parentDiv.removeClass('creating-playlist');
 	});
 
+	$('.video-post .expand-button').on('click', function(){
+		const parentDiv = $(this).closest('.video-post');
+
+		const wasOpen = parentDiv.hasClass('meta-expanded');
+		$('.video-post').removeClass('meta-expanded');
+
+		if(!wasOpen) parentDiv.addClass('meta-expanded');
+	});
+
 });

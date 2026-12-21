@@ -64,8 +64,9 @@
 	}
 
 	.playlist-videos {
-		@include flex_single_column(15px);
+		@include flex_single_column(0px);
 		.video-post {
+			border-bottom: none;
 			@include flex_row_centered(15px);
 			.playlist-video-score {
 				--border-width: 3px;
@@ -115,7 +116,8 @@
 		}
 		.sorting-div {
 			--gap: 15px;
-			@include flex_row_centered(var(--gap));			
+			@include flex_row_centered(var(--gap));
+			margin-bottom: 15px;	
 			.enable-sorting {
 				border: 2px solid #445;
 				@include flex_row_centered(6px);
@@ -184,40 +186,6 @@
 		.download-playlist-csv {
 			margin-left: auto;
 		}
-	}
-}
-
-.video-post {
-	--gap: 10px;
-	@include flex_row_centered(var(--gap));
-	.add-to-playlist {
-		--size: 36px;
-		width: var(--size);
-		height: var(--size);
-		@include flex_center;
-		background: #445;
-		color: white;
-		border-radius: 100%;
-		flex-shrink: 0;
-		cursor: pointer;
-		font-size: 18px;
-	}
-	.video-link {
-		--gap: 2px;
-		@include flex_single_column(var(--gap));
-		.song-title {
-			font-size: 18px;
-			font-weight: 600;
-		}
-		.subtitle {
-			font-size: 14px;
-			@include flex_row_centered(8px);
-		}
-	}
-	.fas.fa-minus {
-		background: #D53838 !important;
-		cursor: pointer;
-		margin-left: auto;
 	}
 }
 

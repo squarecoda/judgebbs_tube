@@ -57,6 +57,8 @@ class Contestants extends Child_Theme {
 			'id' => $post_id,
 			'title' => get_the_title($post_id),
 			'url' => get_the_permalink($post_id),
+			'type' => $this->get_field('type', $post_id),
+			'type_label' => self::static_get_type_display($post_id),
 			'voicing' => self::static_get_voicing_display($post_id),
 			'age' => self::static_get_age_display($post_id),
 			'size' => self::static_get_size_display($post_id),

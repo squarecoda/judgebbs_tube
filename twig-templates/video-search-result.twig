@@ -1,0 +1,27 @@
+<div class="video-post">
+
+	<div class="add-to-playlist scfe-modal-trigger" video_id="{{ video.id }}" title="Add to playlist(s)" target="#{{ modal_id }}" video_title="{{ video.song_title }}" video_contestant="{{ video.contestant.title }}" video_date="{{ video.date }}" judge_id="{{ fn('get_current_judge_id') }}">
+		<span class="fas fa-plus"></span>
+	</div>
+	<div class="video-link">
+		<div class="title">
+			<a class="song-title" href="{{ video.url }}">{{ video.song_title }}</a>
+			{#
+			<div class="contestant">{{ video.contestant.title }}{{ video.contestant.type != 'quartet' ? ' (' ~ video.contestant.size ~ ' on stage)' }}</div>
+			#}
+		</div>
+		<div class="subtitle">
+			<div class="type" title="{{ video.contestant.type == 'other' ? 'Other Contestant Type (not a Chorus or Quartet)' : video.contestant.type_label }}">
+				<img src="/wp-content/themes/judgebbs_tube/assets/img/{{ video.contestant.type }}_32px.png">{{ video.contestant.type_label }}
+			</div>
+			<div class="video-date"><span class="fas fa-calendar-alt"></span> {{ video.date }}</div>
+		</div>
+	</div>
+	<div class="expand-button">
+		<span class="fas fa-chevron-down"></span>
+	</div>
+
+	<div class="meta-values">
+		{{ include('video-detail/data.twig', { display_fields: fn('get_video_display_fields', video.id) }) }}
+	</div>
+</div>
